@@ -1,0 +1,60 @@
+--// Services
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+--// GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.IgnoreGuiInset = true -- covers WHOLE screen
+screenGui.ResetOnSpawn = false
+screenGui.Parent = PlayerGui
+
+-- Black background covering the whole screen
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(1,0,1,0) -- FULL SCREEN
+frame.Position = UDim2.new(0,0,0,0)
+frame.BackgroundColor3 = Color3.new(0,0,0)
+frame.Parent = screenGui
+
+-- Title text
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0.2,0)
+title.Position = UDim2.new(0,0,0.2,0)
+title.BackgroundTransparency = 1
+title.Text = "Join server to get the script"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextScaled = true
+title.Font = Enum.Font.SourceSansBold
+title.Parent = frame
+
+-- Button
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0.3,0,0.1,0)
+button.Position = UDim2.new(0.35,0,0.5,0)
+button.Text = "Copy Discord Link"
+button.TextScaled = true
+button.BackgroundColor3 = Color3.fromRGB(30,30,30)
+button.TextColor3 = Color3.new(1,1,1)
+button.Font = Enum.Font.SourceSansBold
+button.Parent = frame
+
+-- Copy function
+local link = "https://discord.gg/BuS7pKpFMf"
+
+button.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(link)
+        StarterGui:SetCore("SendNotification", {
+            Title = "Copied!";
+            Text = "Discord link copied to clipboard.";
+            Duration = 3;
+        })
+    else
+        StarterGui:SetCore("SendNotification", {
+            Title = "Error";
+            Text = "Your executor does not support setclipboard.";
+            Duration = 3;
+        })
+    end
+end)
